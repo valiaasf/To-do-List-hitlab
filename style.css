@@ -1,0 +1,216 @@
+:root {
+  --biru-1: #17253b;
+  --biru-2: #2a476e;
+  --biru-3: #4772a1;
+  --biru-4: #76a2cc;
+  --biru-5: #b4c3d4;
+  --biru-6: #c7d1de;
+  --teks-judul: #d0f5ff;
+  --teks-terang: #f3f3f3;
+  --putih: #ffffff;
+  --hitam: #000000;
+  --bahaya: #c62828;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 56px 16px;
+  background: var(--biru-6);
+  color: var(--biru-1);
+  font-family: "Montserrat", sans-serif;
+}
+
+.kartu {
+  width: 100%;
+  max-width: 560px;
+  background: var(--putih);
+  border-radius: 20px;
+  overflow: hidden;
+  padding-bottom: 28px;
+  box-shadow: 0 12px 32px rgba(23, 37, 59, 0.25);
+}
+
+h1 {
+  margin: 0 0 24px;
+  padding: 28px;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--teks-judul);
+  background: var(--biru-1);
+}
+
+.form-tambah,
+#pesan-error,
+#daftar,
+#pesan-kosong {
+  margin-left: 28px;
+  margin-right: 28px;
+}
+
+.form-tambah {
+  display: flex;
+  gap: 10px;
+}
+
+input#input-tugas {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--biru-1);
+  background: var(--putih);
+  border: 2px solid var(--biru-5);
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+
+input#input-tugas::placeholder {
+  color: var(--biru-3);
+  opacity: 0.7;
+}
+
+input#input-tugas:hover {
+  border-color: var(--biru-4);
+}
+
+input#input-tugas:focus-visible,
+button:focus-visible,
+.tugas input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--biru-4);
+  outline-offset: 2px;
+}
+
+input#input-tugas.invalid {
+  border-color: var(--bahaya);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+}
+
+#btn-tambah {
+  padding: 12px 24px;
+  font-weight: 600;
+  color: var(--teks-terang);
+  background: var(--biru-2);
+  transition: background 0.2s, transform 0.2s;
+}
+
+#btn-tambah:hover {
+  background: var(--biru-3);
+  transform: translateY(-2px);
+}
+
+#pesan-error {
+  min-height: 1.4em;
+  margin-top: 10px;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--bahaya);
+}
+
+#daftar {
+  list-style: none;
+  padding: 0;
+}
+
+.tugas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  background: var(--biru-6);
+  border-radius: 12px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.tugas:hover {
+  background: var(--biru-5);
+  transform: translateX(3px);
+}
+
+.tugas label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.tugas input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--biru-2);
+  cursor: pointer;
+}
+
+.tugas .teks-tugas {
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.selesai .teks-tugas {
+  text-decoration: line-through;
+  color: var(--biru-3);
+}
+
+.btn-hapus {
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--biru-1);
+  background: var(--putih);
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-hapus:hover {
+  background: var(--bahaya);
+  color: var(--putih);
+}
+
+#pesan-kosong {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 18px 0 0;
+  font-size: 0.9rem;
+  color: var(--biru-3);
+}
+
+#pesan-kosong.sembunyi {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 24px 12px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+    padding: 22px 20px;
+  }
+
+  .form-tambah,
+  #pesan-error,
+  #daftar,
+  #pesan-kosong {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+}
